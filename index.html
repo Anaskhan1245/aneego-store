@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AneeGo — Custom School, Coaching &amp; Corporate Bags</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    html { scroll-behavior: smooth; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background-color: #F8FAFC; color: #0F172A; overflow-x: hidden; }
+    .hero-bg {
+      background: radial-gradient(circle at 80% 35%, rgba(20, 184, 166, 0.22) 0%, rgba(17, 19, 23, 0.96) 58%), #111317;
+    }
+    .teal-glow { box-shadow: 0 12px 30px -8px rgba(13, 148, 136, 0.45); }
+    .card-hover { transition: transform 0.22s ease, box-shadow 0.22s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgba(15, 23, 42, 0.16); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+
+  <!-- TOP ANNOUNCEMENT BAR (Matches reference dark bar) -->
+  <div class="bg-[#111317] text-slate-200 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-5 flex-wrap">
+        <span class="flex items-center gap-1.5">
+          <i data-lucide="truck" class="w-3.5 h-3.5 text-teal-400"></i>
+          <span><strong class="text-white">PAN-INDIA BULK SUPPLY</strong> • Direct From Factory</span>
+        </span>
+        <span class="hidden sm:flex items-center gap-1.5">
+          <i data-lucide="badge-percent" class="w-3.5 h-3.5 text-teal-400"></i>
+          <span><strong class="text-white">CUSTOM LOGO PRINT</strong> • Schools, Coachings &amp; Corporates</span>
+        </span>
+      </div>
+      <button id="topQuoteTrigger" type="button" class="text-teal-400 hover:text-teal-300 font-semibold underline underline-offset-2 transition">
+        Request Free Sample &rarr;
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2 shrink-0">
+        <img src="images/logo.png" alt="AneeGo Logo" class="h-10 sm:h-12 w-auto object-contain" />
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="#categories" class="hover:text-teal-600 transition">Categories</a>
+        <a href="#deal" class="hover:text-teal-600 transition">Bulk Deal</a>
+        <a href="#catalog" class="hover:text-teal-600 transition">All Bags</a>
+        <a href="#how-it-works" class="hover:text-teal-600 transition">Bulk Process</a>
+        <a href="#contact" class="hover:text-teal-600 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <button id="openQuoteNavBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#111317] hover:bg-slate-800 text-white text-xs font-bold tracking-wide transition">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-teal-400"></i>
+          BULK QUOTE
+        </button>
+        <button id="openCartBtn" type="button" class="relative inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold tracking-wide transition teal-glow">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span>ORDER BAG</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#111317] text-teal-300 text-[11px] font-extrabold">0</span>
+        </button>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3 space-y-2 text-sm font-medium text-slate-700">
+      <a href="#categories" class="mobile-nav-link block py-1.5 hover:text-teal-600">Categories</a>
+      <a href="#deal" class="mobile-nav-link block py-1.5 hover:text-teal-600">Bulk Deal</a>
+      <a href="#catalog" class="mobile-nav-link block py-1.5 hover:text-teal-600">All Bags</a>
+      <a href="#how-it-works" class="mobile-nav-link block py-1.5 hover:text-teal-600">Bulk Process</a>
+      <a href="#contact" class="mobile-nav-link block py-1.5 hover:text-teal-600">Contact</a>
+      <button id="mobileQuoteBtn" type="button" class="w-full mt-2 py-2.5 rounded-lg bg-[#111317] text-white text-xs font-bold">GET BULK QUOTE</button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 pb-14 space-y-12">
+
+    <!-- HERO SECTION (Dark Obsidian + Electric Teal matching AneeGo Visiting Card & Reference) -->
+    <section class="hero-bg rounded-3xl overflow-hidden relative shadow-xl border border-slate-800/80">
+      <div class="grid lg:grid-cols-12 items-center gap-6 p-6 sm:p-10 lg:p-12">
+        <div class="lg:col-span-6 space-y-5 text-white z-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-300 text-[11px] font-bold tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+            NEW SESSION 2026–27 BULK OFFERS
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.08]">
+            Carry Smart,<br />
+            <span class="text-teal-400">Brand Strong!</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base max-w-lg leading-relaxed">
+            Direct factory-rate waterproof backpacks for <strong class="text-white">Schools, Coaching Institutes &amp; Corporate Teams</strong> — customized with your crisp logo and delivered Pan-India.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 pt-1 max-w-md">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <i data-lucide="tag" class="w-4 h-4 text-teal-400"></i>
+              </div>
+              <div class="text-[11px] leading-tight">
+                <div class="font-bold text-white">Factory Rates</div>
+                <div class="text-slate-400">Zero Middlemen</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4 text-teal-400"></i>
+              </div>
+              <div class="text-[11px] leading-tight">
+                <div class="font-bold text-white">Custom Logo</div>
+                <div class="text-slate-400">Print / Embroid</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center shrink-0">
+                <i data-lucide="truck" class="w-4 h-4 text-teal-400"></i>
+              </div>
+              <div class="text-[11px] leading-tight">
+                <div class="font-bold text-white">Fast Dispatch</div>
+                <div class="text-slate-400">Pan-India</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="#catalog" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#111317] font-extrabold text-xs sm:text-sm tracking-wide transition teal-glow">
+              EXPLORE COLLECTION
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <button id="heroQuoteBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm transition">
+              <i data-lucide="message-circle" class="w-4 h-4 text-teal-400"></i>
+              WHATSAPP BULK RATE
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <img src="images/hero-bags.jpg" alt="AneeGo Premium Waterproof Backpacks" class="w-full h-auto object-cover" />
+            <div class="absolute top-4 right-4 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-teal-500 text-[#111317] flex flex-col items-center justify-center text-center shadow-lg rotate-6 border-2 border-white/60">
+              <span class="text-[10px] font-bold uppercase leading-none">UP TO</span>
+              <span class="text-xl sm:text-2xl font-black leading-none my-0.5">35%</span>
+              <span class="text-[10px] font-extrabold uppercase leading-none">BULK OFF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-COLUMN TRUST STRIP (Matches reference soft warm strip) -->
+    <section class="bg-teal-50/70 border border-teal-100 rounded-2xl px-5 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white border border-teal-100 flex items-center justify-center text-teal-600 shrink-0 shadow-sm">
+          <i data-lucide="factory" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900">Factory Direct</div>
+          <div class="text-[11px] text-slate-500">Wholesale rates on 50+ pcs</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white border border-teal-100 flex items-center justify-center text-teal-600 shrink-0 shadow-sm">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900">Free Logo Preview</div>
+          <div class="text-[11px] text-slate-500">Approve sample before bulk</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white border border-teal-100 flex items-center justify-center text-teal-600 shrink-0 shadow-sm">
+          <i data-lucide="droplets" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900">Waterproof Grade</div>
+          <div class="text-[11px] text-slate-500">900D–1680D heavy fabric</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white border border-teal-100 flex items-center justify-center text-teal-600 shrink-0 shadow-sm">
+          <i data-lucide="headphones" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="text-xs sm:text-sm font-bold text-slate-900">Direct WhatsApp</div>
+          <div class="text-[11px] text-slate-500">Instant quote &amp; tracking</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP BY CATEGORY (5-card visual row matching reference) -->
+    <section id="categories" class="space-y-5">
+      <div class="text-center space-y-1">
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Shop By Category</h2>
+        <p class="text-sm text-slate-500">Click any category to filter bags instantly</p>
+      </div>
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4"></div>
+    </section>
+
+    <!-- DEAL OF THE DAY BANNER (Matches reference split card with live timer) -->
+    <section id="deal" class="rounded-3xl bg-gradient-to-r from-teal-50 via-white to-slate-50 border border-teal-200/80 p-6 sm:p-8 lg:p-10 shadow-sm">
+      <div class="grid lg:grid-cols-12 items-center gap-8">
+        <div class="lg:col-span-4 space-y-4">
+          <span class="inline-block text-xs font-extrabold tracking-widest uppercase text-teal-700">BULK DEAL OF THE WEEK</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-slate-900 leading-tight">Grab It Before Session Starts!</h2>
+          <p class="text-sm text-slate-600">Lock factory rates with free logo setup on your institute or corporate order.</p>
+          <button id="dealOrderBtn" type="button" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm tracking-wide transition teal-glow">
+            ADD DEAL TO ORDER
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm grid sm:grid-cols-12 items-center gap-6">
+          <div class="sm:col-span-5 bg-slate-100 rounded-xl overflow-hidden aspect-square">
+            <img id="dealImage" src="images/bag-10-coaching-teal.jpg" alt="Deal Bag" class="w-full h-full object-cover" />
+          </div>
+          <div class="sm:col-span-7 space-y-3">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-[11px] font-bold">
+              CUSTOM LOGO INCLUDED
+            </div>
+            <h3 id="dealTitle" class="text-xl font-extrabold text-slate-900">AneeGo Pro Institute Coaching Bag</h3>
+            <p id="dealSubtitle" class="text-xs text-slate-500">1680D Water-Resistant Fabric • Electric Teal Accent • Padded Back</p>
+            <div class="flex items-baseline gap-3">
+              <span id="dealPrice" class="text-3xl font-black text-teal-600">₹389</span>
+              <span id="dealMrp" class="text-base text-slate-400 line-through">₹649</span>
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">40% OFF</span>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold text-slate-600">
+                <span>Batch Production Slot Filling Fast</span>
+                <span class="text-teal-700">18 Slots Left</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full w-3/4 bg-teal-500 rounded-full"></div>
+              </div>
+            </div>
+            <div class="grid grid-cols-4 gap-2 pt-2 max-w-xs">
+              <div class="bg-slate-50 border border-slate-200 rounded-lg py-2 text-center">
+                <div id="cdHrs" class="text-base font-extrabold text-slate-900">11</div>
+                <div class="text-[10px] font-semibold text-slate-400">HRS</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg py-2 text-center">
+                <div id="cdMins" class="text-base font-extrabold text-slate-900">42</div>
+                <div class="text-[10px] font-semibold text-slate-400">MINS</div>
+              </div>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg py-2 text-center">
+                <div id="cdSecs" class="text-base font-extrabold text-slate-900">19</div>
+                <div class="text-[10px] font-semibold text-slate-400">SECS</div>
+              </div>
+              <div class="bg-teal-600 rounded-lg py-2 text-center text-white">
+                <div class="text-base font-extrabold">50+</div>
+                <div class="text-[10px] font-semibold text-teal-100">MIN QTY</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS / ALL PRODUCTS GRID (Filterable + Searchable) -->
+    <section id="catalog" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Featured Collection</h2>
+          <p class="text-sm text-slate-500">Order 1 sample piece or request wholesale pricing directly on WhatsApp</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="relative flex-1 sm:flex-initial">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Search 20+ bags..." class="w-full sm:w-48 pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <select id="sortSelect" aria-label="Sort by price" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="featured">Sort: Featured (20)</option>
+            <option value="low-high">Price: Low to High (₹179+)</option>
+            <option value="high-low">Price: High to Low (Boss)</option>
+          </select>
+          <button id="clearFilterBtn" type="button" class="hidden px-3 py-2 rounded-xl text-xs font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 transition">
+            Show All
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="filterPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Products Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200">
+        <p class="text-slate-600 font-semibold">No bags matched your filter.</p>
+        <button id="resetSearchBtn" type="button" class="mt-3 px-4 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- HOW BULK ORDER WORKS (3 clean steps for trust) -->
+    <section id="how-it-works" class="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-9 space-y-6">
+      <div class="text-center max-w-xl mx-auto space-y-1">
+        <span class="text-xs font-extrabold tracking-widest uppercase text-teal-600">SIMPLE 3-STEP ORDERING</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">How Custom Bulk Orders Work</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#111317] text-teal-400 font-black text-sm flex items-center justify-center">01</div>
+          <h3 class="font-bold text-slate-900">Select Bags &amp; Send on WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Add your preferred bag models to Order Bag or click Bulk Quote. Your inquiry reaches us instantly on WhatsApp.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#111317] text-teal-400 font-black text-sm flex items-center justify-center">02</div>
+          <h3 class="font-bold text-slate-900">Approve Custom Logo Sample</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Share your School, Coaching or Company logo. We prepare 1 pre-production sample photo/piece for your approval.</p>
+        </div>
+        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#111317] text-teal-400 font-black text-sm flex items-center justify-center">03</div>
+          <h3 class="font-bold text-slate-900">Quality Check &amp; Pan-India Delivery</h3>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">After final inspection, your bulk lot is packed safely and dispatched via trusted transport across India.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCLUSIVE BULK CATALOG STRIP (Matches reference dark subscribe banner) -->
+    <section class="bg-[#111317] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6 border border-slate-800">
+      <div class="flex items-center gap-4 text-white">
+        <div class="w-12 h-12 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center shrink-0">
+          <i data-lucide="file-spreadsheet" class="w-6 h-6 text-teal-400"></i>
+        </div>
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold">Get Wholesale Price List on WhatsApp</h3>
+          <p class="text-xs sm:text-sm text-slate-400">Enter your Institute / Business name to receive our latest factory rate sheet instantly.</p>
+        </div>
+      </div>
+      <form id="catalogForm" class="w-full lg:w-auto flex flex-col sm:flex-row gap-2.5">
+        <input id="catalogOrgInput" type="text" required placeholder="School / Coaching / Company Name" class="sm:w-72 px-4 py-3 rounded-xl bg-white text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-teal-400" />
+        <button type="submit" class="px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-[#111317] font-extrabold text-xs sm:text-sm tracking-wide transition shrink-0">
+          GET RATE LIST
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER (Clean corporate footer — no street address as requested) -->
+  <footer id="contact" class="bg-white border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="space-y-3">
+        <img src="images/logo.png" alt="AneeGo Logo" class="h-10 w-auto object-contain" />
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          Your trusted partner for custom-branded school bags, coaching institute backpacks, and corporate laptop bags across India.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-3">Quick Links</h4>
+        <ul class="space-y-2 text-sm text-slate-600">
+          <li><a href="#categories" class="hover:text-teal-600 transition">Shop By Category</a></li>
+          <li><a href="#deal" class="hover:text-teal-600 transition">Bulk Deal of the Week</a></li>
+          <li><a href="#catalog" class="hover:text-teal-600 transition">Featured Collection</a></li>
+          <li><a href="#how-it-works" class="hover:text-teal-600 transition">How Bulk Orders Work</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-3">Categories</h4>
+        <ul class="space-y-2 text-sm text-slate-600">
+          <li><button type="button" data-footer-cat="Playway & Kids" class="footer-cat-btn hover:text-teal-600 transition">Playway &amp; Kids Bags</button></li>
+          <li><button type="button" data-footer-cat="Local & School" class="footer-cat-btn hover:text-teal-600 transition">Local Budget &amp; School Bags</button></li>
+          <li><button type="button" data-footer-cat="Coaching Bags" class="footer-cat-btn hover:text-teal-600 transition">Coaching Institute Bags</button></li>
+          <li><button type="button" data-footer-cat="Office & Boss" class="footer-cat-btn hover:text-teal-600 transition">Office &amp; Boss Series</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 mb-3">Contact Us</h4>
+        <ul class="space-y-2.5 text-sm text-slate-600">
+          <li class="flex items-center gap-2">
+            <i data-lucide="user" class="w-4 h-4 text-teal-600 shrink-0"></i>
+            <span class="font-semibold text-slate-800">Anas Khan (Founder)</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-teal-600 shrink-0"></i>
+            <a href="tel:+917505384167" class="hover:text-teal-600 font-medium">+91 75053 84167</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 text-teal-600 shrink-0"></i>
+            <a href="mailto:aneego1245@gmail.com" class="hover:text-teal-600 break-all">aneego1245@gmail.com</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="globe" class="w-4 h-4 text-teal-600 shrink-0"></i>
+            <span>Pan-India Bulk &amp; Custom Supply</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bg-[#111317] text-slate-400 text-xs py-4 px-4 text-center">
+      &copy; 2026 AneeGo. All rights reserved. • Direct Custom School, Coaching &amp; Corporate Bag Supply
+    </div>
+  </footer>
+
+  <!-- CART & WHATSAPP CHECKOUT DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold text-slate-900">Your Order Bag</h3>
+          <p class="text-xs text-slate-500">Order goes directly to AneeGo WhatsApp</p>
+        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="border-t border-slate-200 p-5 bg-slate-50 space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-600 font-medium">Estimated Total</span>
+          <span id="cartTotalAmount" class="text-xl font-black text-slate-900">₹0</span>
+        </div>
+
+        <form id="checkoutForm" class="space-y-2.5">
+          <input id="custName" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="custOrg" type="text" placeholder="School / Coaching / Co." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="custCity" type="text" required placeholder="Your City *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition teal-glow">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            PLACE ORDER ON WHATSAPP
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK QUOTE MODAL -->
+  <div id="quoteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="quoteBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden z-10">
+      <div class="bg-[#111317] px-6 py-4 flex items-center justify-between text-white">
+        <div>
+          <h3 class="text-base font-extrabold">Get Instant Bulk Quotation</h3>
+          <p class="text-xs text-teal-400">Direct factory pricing for 50 to 5,000+ bags</p>
+        </div>
+        <button id="closeQuoteBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="bulkQuoteForm" class="p-6 space-y-3.5">
+        <input id="qName" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <input id="qOrg" type="text" required placeholder="School / Coaching / Company Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="qCategory" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="Playway & Kids">Playway &amp; Kids</option>
+            <option value="Local & School">Local &amp; School</option>
+            <option value="Coaching Bags">Coaching Bags</option>
+            <option value="College Packs">College Packs</option>
+            <option value="Travel & Gym">Travel &amp; Gym</option>
+            <option value="Office & Boss">Office &amp; Boss</option>
+          </select>
+          <input id="qQty" type="number" min="1" value="100" required placeholder="Approx Qty *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <input id="qCity" type="text" required placeholder="Delivery City *" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <label class="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
+          <input id="qLogoPrint" type="checkbox" checked class="w-4 h-4 accent-teal-600 rounded" />
+          <span>Need Custom Logo Printing / Embroidery</span>
+        </label>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          SEND QUOTE REQUEST ON WHATSAPP
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRODUCT QUICK VIEW MODAL -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div id="qvBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+    <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl overflow-hidden z-10 grid sm:grid-cols-12">
+      <button id="closeQvBtn" type="button" class="absolute top-3 right-3 z-20 p-1.5 rounded-full bg-white/90 border border-slate-200 text-slate-700 hover:bg-slate-100">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div class="sm:col-span-6 bg-slate-100">
+        <img id="qvImg" src="" alt="Product" class="w-full h-full object-cover aspect-square" />
+      </div>
+      <div class="sm:col-span-6 p-6 flex flex-col justify-between space-y-4">
+        <div class="space-y-2.5">
+          <span id="qvCat" class="inline-block text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md"></span>
+          <h3 id="qvName" class="text-xl font-extrabold text-slate-900 leading-snug"></h3>
+          <div class="flex items-baseline gap-2.5">
+            <span id="qvPrice" class="text-2xl font-black text-teal-600"></span>
+            <span id="qvMrp" class="text-sm text-slate-400 line-through"></span>
+          </div>
+          <p id="qvDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+          <div class="pt-2 space-y-1 text-xs text-slate-700 border-t border-slate-100">
+            <div><strong class="text-slate-900">Fabric:</strong> <span id="qvFabric"></span></div>
+            <div><strong class="text-slate-900">Order Qty:</strong> <span id="qvMoq"></span></div>
+          </div>
+        </div>
+        <div class="space-y-2 pt-2">
+          <button id="qvAddCartBtn" type="button" class="w-full py-3 rounded-xl bg-[#111317] hover:bg-slate-800 text-white font-bold text-xs tracking-wide transition">
+            ADD TO ORDER BAG
+          </button>
+          <button id="qvDirectWaBtn" type="button" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs tracking-wide transition">
+            BUY / INQUIRE ON WHATSAPP
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-[#111317] text-white text-xs sm:text-sm font-semibold shadow-xl border border-teal-500/40"></div>
+
+  <!-- PRODUCT DATA FILE -->
+  <script src="products.js"></script>
+
+  <!-- STOREFRONT INTERACTIVITY -->
+  <script>
+    (function () {
+      const config = window.ANEEGO_CONFIG;
+      const categories = window.ANEEGO_CATEGORIES;
+      const products = window.ANEEGO_PRODUCTS;
+
+      let activeCategory = "All";
+      let searchTerm = "";
+      let sortMode = "featured";
+      let wishlist = {};
+      let cart = [];
+      let currentQvId = null;
+      let toastTimer = null;
+
+      try {
+        const savedCart = localStorage.getItem("aneego_cart");
+        if (savedCart) cart = JSON.parse(savedCart);
+        const savedWish = localStorage.getItem("aneego_wish");
+        if (savedWish) wishlist = JSON.parse(savedWish);
+      } catch (e) {}
+
+      function persistState() {
+        try {
+          localStorage.setItem("aneego_cart", JSON.stringify(cart));
+          localStorage.setItem("aneego_wish", JSON.stringify(wishlist));
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      function openWhatsApp(text) {
+        const url = "https://wa.me/" + config.whatsappNumber + "?text=" + encodeURIComponent(text);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      function renderCategories() {
+        const grid = document.getElementById("categoryGrid");
+        grid.innerHTML = categories.map(cat => `
+          <button type="button" data-cat="${cat.id}" class="cat-card group text-left bg-white rounded-2xl border border-slate-200/90 overflow-hidden card-hover focus:outline-none">
+            <div class="aspect-square bg-slate-100 overflow-hidden">
+              <img src="${cat.image}" alt="${cat.label}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-3.5 text-center">
+              <div class="font-bold text-sm text-slate-900 group-hover:text-teal-600 transition">${cat.label}</div>
+              <div class="text-[11px] font-semibold text-teal-600 mt-0.5">${cat.subtitle} &rarr;</div>
+            </div>
+          </button>
+        `).join("");
+
+        grid.querySelectorAll(".cat-card").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-cat");
+            renderFilterPills();
+            renderProducts();
+            document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function renderFilterPills() {
+        const container = document.getElementById("filterPills");
+        const allCats = ["All", ...categories.map(c => c.id)];
+        container.innerHTML = allCats.map(cat => {
+          const active = cat === activeCategory;
+          return `
+            <button type="button" data-pill="${cat}" class="pill-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+              active
+                ? "bg-[#111317] text-teal-400 shadow-sm"
+                : "bg-white border border-slate-200 text-slate-600 hover:border-teal-400 hover:text-teal-700"
+            }">${cat}</button>
+          `;
+        }).join("");
+
+        container.querySelectorAll(".pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCategory = btn.getAttribute("data-pill");
+            renderFilterPills();
+            renderProducts();
+          });
+        });
+
+        const clearBtn = document.getElementById("clearFilterBtn");
+        if (activeCategory !== "All" || searchTerm.trim() !== "") {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+      }
+
+      function renderProducts() {
+        const grid = document.getElementById("productGrid");
+        const empty = document.getElementById("emptyState");
+        const q = searchTerm.trim().toLowerCase();
+
+        const filtered = products.filter(p => {
+          const matchCat = activeCategory === "All" || p.category === activeCategory;
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        if (sortMode === "low-high") filtered.sort((a, b) => a.price - b.price);
+        else if (sortMode === "high-low") filtered.sort((a, b) => b.price - a.price);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+
+        grid.innerHTML = filtered.map(p => {
+          const wished = !!wishlist[p.id];
+          const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+          return `
+            <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden flex flex-col card-hover">
+              <div class="relative bg-slate-100 aspect-square overflow-hidden cursor-pointer qv-trigger" data-id="${p.id}">
+                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#111317] text-teal-400 text-[10px] font-extrabold tracking-wider">${p.badge}</span>
+                <button type="button" data-wish="${p.id}" aria-label="Save item" class="wish-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 shadow-sm flex items-center justify-center transition ${wished ? "text-rose-500" : "text-slate-400 hover:text-rose-500"}">
+                  <i data-lucide="heart" class="w-4 h-4 ${wished ? "fill-rose-500" : ""}"></i>
+                </button>
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div>
+                  <div class="text-[11px] font-semibold text-teal-600">${p.category}</div>
+                  <h3 data-id="${p.id}" class="qv-trigger cursor-pointer font-bold text-sm text-slate-900 mt-0.5 line-clamp-2 hover:text-teal-700 transition">${p.name}</h3>
+                  <div class="text-[11px] text-slate-500 mt-1">${p.moq}</div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                  <div>
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="text-lg font-black text-slate-900">₹${p.price}</span>
+                      <span class="text-xs text-slate-400 line-through">₹${p.mrp}</span>
+                    </div>
+                    <div class="text-[10px] font-bold text-emerald-600">${discount}% Factory Off</div>
+                  </div>
+                  <button type="button" data-add="${p.id}" class="add-cart-btn inline-flex items-center justify-center w-10 h-10 rounded-xl bg-teal-600 hover:bg-teal-700 text-white transition shadow-sm" title="Add to Order Bag">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        grid.querySelectorAll(".wish-btn").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const id = btn.getAttribute("data-wish");
+            wishlist[id] = !wishlist[id];
+            persistState();
+            renderProducts();
+            showToast(wishlist[id] ? "Saved to shortlist" : "Removed from shortlist");
+          });
+        });
+
+        grid.querySelectorAll(".add-cart-btn").forEach(btn => {
+          btn.addEventListener("click", () => addToCart(btn.getAttribute("data-add")));
+        });
+
+        grid.querySelectorAll(".qv-trigger").forEach(el => {
+          el.addEventListener("click", () => openQuickView(el.getAttribute("data-id")));
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function addToCart(productId, qtyToAdd = 1) {
+        const prod = products.find(p => p.id === productId);
+        if (!prod) return;
+        const existing = cart.find(item => item.id === productId);
+        if (existing) {
+          existing.qty += qtyToAdd;
+        } else {
+          cart.push({ id: prod.id, qty: qtyToAdd });
+        }
+        persistState();
+        renderCart();
+        showToast("Added " + prod.name + " to Order Bag");
+      }
+
+      function renderCart() {
+        const badge = document.getElementById("cartCountBadge");
+        const container = document.getElementById("cartItemsContainer");
+        const totalEl = document.getElementById("cartTotalAmount");
+
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        badge.textContent = String(totalQty);
+
+        if (cart.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-12 space-y-2">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 mx-auto flex items-center justify-center">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-bold text-slate-700">Your Order Bag is empty</p>
+              <p class="text-xs text-slate-500">Add sample or bulk bags to order directly on WhatsApp.</p>
+            </div>
+          `;
+          totalEl.textContent = "₹0";
+          if (window.lucide) lucide.createIcons();
+          return;
+        }
+
+        let grandTotal = 0;
+        container.innerHTML = cart.map(item => {
+          const p = products.find(prod => prod.id === item.id);
+          if (!p) return "";
+          const lineTotal = p.price * item.qty;
+          grandTotal += lineTotal;
+          return `
+            <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+              <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-lg object-cover bg-slate-100 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">${p.name}</div>
+                <div class="text-xs font-extrabold text-teal-600 mt-0.5">₹${p.price} / pc</div>
+                <div class="flex items-center gap-2 mt-2">
+                  <button type="button" data-dec="${p.id}" class="qty-dec w-6 h-6 rounded-md border border-slate-300 text-xs font-bold hover:bg-slate-100">-</button>
+                  <span class="text-xs font-bold min-w-[24px] text-center">${item.qty}</span>
+                  <button type="button" data-inc="${p.id}" class="qty-inc w-6 h-6 rounded-md border border-slate-300 text-xs font-bold hover:bg-slate-100">+</button>
+                  <button type="button" data-bulk="${p.id}" class="qty-bulk ml-1 px-2 py-0.5 rounded-md bg-teal-50 text-teal-700 text-[10px] font-bold hover:bg-teal-100">+50 Bulk</button>
+                </div>
+              </div>
+              <button type="button" data-rem="${p.id}" class="rem-item p-1.5 text-slate-400 hover:text-rose-500">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        totalEl.textContent = "₹" + grandTotal.toLocaleString("en-IN");
+
+        container.querySelectorAll(".qty-dec").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-dec");
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty -= 1;
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+            persistState();
+            renderCart();
+          });
+        });
+
+        container.querySelectorAll(".qty-inc").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-inc");
+            const item = cart.find(i => i.id === id);
+            if (item) item.qty += 1;
+            persistState();
+            renderCart();
+          });
+        });
+
+        container.querySelectorAll(".qty-bulk").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-bulk");
+            const item = cart.find(i => i.id === id);
+            if (item) item.qty += 50;
+            persistState();
+            renderCart();
+          });
+        });
+
+        container.querySelectorAll(".rem-item").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-rem");
+            cart = cart.filter(i => i.id !== id);
+            persistState();
+            renderCart();
+          });
+        });
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function openQuickView(id) {
+        const p = products.find(prod => prod.id === id);
+        if (!p) return;
+        currentQvId = id;
+        document.getElementById("qvImg").src = p.image;
+        document.getElementById("qvCat").textContent = p.category;
+        document.getElementById("qvName").textContent = p.name;
+        document.getElementById("qvPrice").textContent = "₹" + p.price;
+        document.getElementById("qvMrp").textContent = "₹" + p.mrp;
+        document.getElementById("qvDesc").textContent = p.description;
+        document.getElementById("qvFabric").textContent = p.fabric;
+        document.getElementById("qvMoq").textContent = p.moq;
+        const modal = document.getElementById("quickViewModal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeQuickView() {
+        const modal = document.getElementById("quickViewModal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function openCart() { document.getElementById("cartOverlay").classList.remove("hidden"); }
+      function closeCart() { document.getElementById("cartOverlay").classList.add("hidden"); }
+
+      function openQuote() {
+        const m = document.getElementById("quoteModal");
+        m.classList.remove("hidden");
+        m.classList.add("flex");
+      }
+      function closeQuote() {
+        const m = document.getElementById("quoteModal");
+        m.classList.add("hidden");
+        m.classList.remove("flex");
+      }
+
+      function setupDealSection() {
+        const deal = products.find(p => p.id === config.dealProductId) || products[0];
+        document.getElementById("dealImage").src = deal.image;
+        document.getElementById("dealTitle").textContent = deal.name;
+        document.getElementById("dealSubtitle").textContent = deal.fabric;
+        document.getElementById("dealPrice").textContent = "₹" + deal.price;
+        document.getElementById("dealMrp").textContent = "₹" + deal.mrp;
+        document.getElementById("dealOrderBtn").addEventListener("click", () => {
+          addToCart(deal.id, 50);
+          openCart();
+        });
+
+        let remainingSeconds = 11 * 3600 + 42 * 60 + 19;
+        setInterval(() => {
+          remainingSeconds = remainingSeconds > 0 ? remainingSeconds - 1 : 43200;
+          const h = Math.floor(remainingSeconds / 3600);
+          const m = Math.floor((remainingSeconds % 3600) / 60);
+          const s = remainingSeconds % 60;
+          document.getElementById("cdHrs").textContent = String(h).padStart(2, "0");
+          document.getElementById("cdMins").textContent = String(m).padStart(2, "0");
+          document.getElementById("cdSecs").textContent = String(s).padStart(2, "0");
+        }, 1000);
+      }
+
+      // Event Bindings
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      document.getElementById("cartBackdrop").addEventListener("click", closeCart);
+
+      ["openQuoteNavBtn", "heroQuoteBtn", "topQuoteTrigger", "mobileQuoteBtn"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("click", () => {
+          document.getElementById("mobileMenu").classList.add("hidden");
+          openQuote();
+        });
+      });
+      document.getElementById("closeQuoteBtn").addEventListener("click", closeQuote);
+      document.getElementById("quoteBackdrop").addEventListener("click", closeQuote);
+
+      document.getElementById("closeQvBtn").addEventListener("click", closeQuickView);
+      document.getElementById("qvBackdrop").addEventListener("click", closeQuickView);
+      document.getElementById("qvAddCartBtn").addEventListener("click", () => {
+        if (currentQvId) { addToCart(currentQvId, 1); closeQuickView(); openCart(); }
+      });
+      document.getElementById("qvDirectWaBtn").addEventListener("click", () => {
+        const p = products.find(prod => prod.id === currentQvId);
+        if (!p) return;
+        openWhatsApp("Hello AneeGo! I am interested in:\nProduct: " + p.name + "\nPrice listed: ₹" + p.price + "\nPlease share bulk rates & sample details.");
+      });
+
+      document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.toggle("hidden");
+      });
+      document.querySelectorAll(".mobile-nav-link").forEach(a => {
+        a.addEventListener("click", () => document.getElementById("mobileMenu").classList.add("hidden"));
+      });
+
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchTerm = e.target.value;
+        renderFilterPills();
+        renderProducts();
+      });
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        sortMode = e.target.value;
+        renderProducts();
+      });
+
+      function resetAllFilters() {
+        activeCategory = "All";
+        searchTerm = "";
+        document.getElementById("searchInput").value = "";
+        renderFilterPills();
+        renderProducts();
+      }
+      document.getElementById("clearFilterBtn").addEventListener("click", resetAllFilters);
+      document.getElementById("resetSearchBtn").addEventListener("click", resetAllFilters);
+
+      document.querySelectorAll(".footer-cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.getAttribute("data-footer-cat");
+          renderFilterPills();
+          renderProducts();
+          document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (cart.length === 0) {
+          showToast("Please add at least 1 bag first");
+          return;
+        }
+        const name = document.getElementById("custName").value.trim();
+        const org = document.getElementById("custOrg").value.trim() || "Individual / Retail";
+        const city = document.getElementById("custCity").value.trim();
+
+        let total = 0;
+        const lines = cart.map((item, idx) => {
+          const p = products.find(prod => prod.id === item.id);
+          const sub = p.price * item.qty;
+          total += sub;
+          return (idx + 1) + ". " + p.name + " x " + item.qty + " pcs = ₹" + sub.toLocaleString("en-IN");
+        }).join("\n");
+
+        const msg =
+          "NEW ORDER - ANEEGO WEBSITE\n" +
+          "--------------------------\n" +
+          "Customer: " + name + "\n" +
+          "School/Coaching/Co: " + org + "\n" +
+          "City: " + city + "\n\n" +
+          "Items:\n" + lines + "\n\n" +
+          "Estimated Total: ₹" + total.toLocaleString("en-IN") + "\n" +
+          "Please confirm bulk pricing & delivery timeline.";
+
+        openWhatsApp(msg);
+        showToast("Opening WhatsApp with your order!");
+      });
+
+      document.getElementById("bulkQuoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg =
+          "BULK QUOTATION REQUEST - ANEEGO\n" +
+          "--------------------------\n" +
+          "Name: " + document.getElementById("qName").value.trim() + "\n" +
+          "Institute/Company: " + document.getElementById("qOrg").value.trim() + "\n" +
+          "Bag Type: " + document.getElementById("qCategory").value + "\n" +
+          "Approx Qty: " + document.getElementById("qQty").value + " pcs\n" +
+          "Custom Logo Print: " + (document.getElementById("qLogoPrint").checked ? "Yes" : "No") + "\n" +
+          "City: " + document.getElementById("qCity").value.trim();
+        closeQuote();
+        openWhatsApp(msg);
+        showToast("Opening WhatsApp for Bulk Quote!");
+      });
+
+      document.getElementById("catalogForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const org = document.getElementById("catalogOrgInput").value.trim();
+        openWhatsApp("Hello AneeGo! Please share your latest wholesale bag rate list & catalog.\nInstitute / Business: " + org);
+        document.getElementById("catalogOrgInput").value = "";
+        showToast("Opening WhatsApp for Rate List!");
+      });
+
+      // Init
+      renderCategories();
+      renderFilterPills();
+      renderProducts();
+      renderCart();
+      setupDealSection();
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
